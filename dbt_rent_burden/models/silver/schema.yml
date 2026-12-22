@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: rendas_municipio
+    columns:
+      - name: municipality_code
+        data_tests: [not_null]
+      - name: municipality_name
+        data_tests: [not_null]
+      - name: year
+        data_tests: [not_null]
+  
+  - name: rendimento_municipio
+    columns:
+      - name: municipality_code
+        data_tests: [not_null]
+      - name: avg_monthly_earnings_eur
+        data_tests: [not_null]

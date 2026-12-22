@@ -16,9 +16,9 @@ clean-targets:
   - "dbt_packages"
 
 vars: 
-  typical_area_me: 60
+  typical_area_m2: 60
   comfortable_threshold: 0.30
-  overburder_threshold: 0.40
+  overburden_threshold: 0.40
 
 models:
   rent_burden:
