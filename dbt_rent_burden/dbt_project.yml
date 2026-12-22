@@ -1,0 +1,30 @@
+
+name: 'rent_burden'
+version: '1.0.0'
+
+profile: 'rent_burden'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:      
+  - "target"
+  - "dbt_packages"
+
+vars: 
+  typical_area_me: 60
+  comfortable_threshold: 0.30
+  overburder_threshold: 0.40
+
+models:
+  rent_burden:
+    silver:
+      +schema: silver
+      +materialized: table
+    gold:
+    +schema: gold
+    +materialized: table

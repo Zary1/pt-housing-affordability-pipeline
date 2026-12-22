@@ -1,0 +1,14 @@
+rent_burden:
+  target: dev
+  outputs:
+    dev:
+      type: sqlserver
+      driver: "ODBC Driver 17 for SQL Server"
+      server: "{{ env_var('MSSQL_HOST', 'localhost') }}"
+      port: 1433
+      database: "rent_burden"
+      schema: "dbo"
+      user: sa 
+      password: "{{ env_var('MSSQL_SA_PASSWORD') }}"
+      trust_cert: true 
+      threads: 4
