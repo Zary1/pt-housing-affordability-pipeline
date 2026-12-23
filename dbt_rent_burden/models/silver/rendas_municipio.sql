@@ -1,6 +1,6 @@
 select
     right (geocod,4) as municipality_code,
-    geodsg as municipalyti_name,
+    geodsg as municipality_name,
     ano as year,
     try_cast(valor as decimal(10,2)) as rent_eur_m2
 

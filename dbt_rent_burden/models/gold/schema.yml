@@ -1,0 +1,14 @@
+version: 2
+models: 
+  - name : rent_burden_by_municipality
+    columns:
+      - name:  municipality_code
+        data_tests: [not_null]
+      - name: year
+        data_tests: [not_null]
+      - name: avg_monthly_earnings_eur
+        data_tests: [not_null]
+      - name: burden_class
+        data_tests: 
+          - accepted_values:
+              values: ['Comfortable', 'Tight', 'Overburdened', 'No data']
