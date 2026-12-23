@@ -53,7 +53,7 @@ def load_bronze(engine,linhas):
         df.to_sql("ine_raw",conn ,schema="bronze",if_exists="append",index=False)
 
 
-
+"Add bronze load: flatten INE JSON and load into SQL Server"
 if __name__ == "__main__":
     engine=get_engine()
     linhas = flatten_bronze()

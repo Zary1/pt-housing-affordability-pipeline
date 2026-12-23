@@ -19,12 +19,12 @@ def extract_all():
             params={"op": 2, "varcd": varcd, "Dim1": f"S7A{ano}", "lang": "PT"}
             params.update(config["filtros"])
 
-            r=session.get(URL,params=params,timeout=(45,120))
+            r=session.get(URL,params=params,timeout=(55,120))
             r.raise_for_status()
             d=r.json()[0]
 
             if "Verdadeiro" not in d.get("Sucesso",{}): 
-                raise RuntimeError(f"INE devolveu rerro em {varcdc}{ano}:{d.get('Sucesoo')}")
+                raise RuntimeError(f"INE devolveu rerro em {varcd}{ano}:{d.get('Sucesoo')}")
 
             with open(Bronze_dir / f"ine_{varcd}_{ano}.json", "w",encoding="utf-8") as f:
                 json.dump([d],f,ensure_ascii=False)
